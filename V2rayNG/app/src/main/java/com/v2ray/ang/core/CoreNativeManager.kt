@@ -2,6 +2,7 @@ package com.v2ray.ang.core
 
 import android.content.Context
 import com.v2ray.ang.AppConfig
+import com.v2ray.ang.handler.SettingsManager
 import com.v2ray.ang.util.LogUtil
 import com.v2ray.ang.util.Utils
 import go.Seq
@@ -65,6 +66,16 @@ object CoreNativeManager {
             LogUtil.e(AppConfig.TAG, "Failed to check V2Ray version", e)
             "Unknown"
         }
+    }
+
+    /**
+     * Returns the display version of the currently selected Xray core (latest Libv2ray or legacy binary).
+     */
+    fun getActiveCoreVersion(): String {
+        return XrayCoreSelection.formatActiveCoreVersion(
+            libVersion = getLibVersion(),
+            useLegacyCore = SettingsManager.isUsingLegacyCore()
+        )
     }
 
     /**

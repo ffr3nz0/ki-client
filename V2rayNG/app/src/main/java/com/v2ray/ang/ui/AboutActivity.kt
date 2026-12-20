@@ -63,7 +63,7 @@ fun AboutScreen(
     val context = LocalContext.current
     var showOssDialog by remember { mutableStateOf(false) }
 
-    val libVersion = CoreNativeManager.getLibVersion()
+    val libVersion = CoreNativeManager.getActiveCoreVersion()
     val versionText = "v${BuildConfig.VERSION_NAME} ($libVersion)"
     val appIdText = BuildConfig.APPLICATION_ID
 

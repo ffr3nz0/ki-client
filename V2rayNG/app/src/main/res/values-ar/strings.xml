@@ -169,6 +169,9 @@
     <string name="title_settings">الإعدادات</string>
     <string name="title_advanced">إعدادات متقدمة</string>
     <string name="title_core_settings">إعدادات النواة</string>
+    <string name="title_pref_xray_core_version">إصدار نواة Xray (أعد الاتصال للتطبيق)</string>
+    <string name="xray_core_option_latest">الأحدث (Xray 26.11.9)</string>
+    <string name="xray_core_option_legacy">القديم (Xray 26.9.9، يستخدم Hev TUN)</string>
     <string name="title_vpn_settings">إعدادات VPN</string>
     <string name="title_pref_per_app_proxy">الوكيل لكل تطبيق</string>
     <string name="summary_pref_per_app_proxy">عام: تستخدم التطبيقات المحددة الوكيل، وتتصل التطبيقات غير المحددة مباشرة؛\nوضع التجاوز: تتصل التطبيقات المحددة مباشرة، وتستخدم التطبيقات غير المحددة الوكيل.\nيتوفر في القائمة خيار لتحديد التطبيقات التي ستستخدم الوكيل تلقائيًا.</string>

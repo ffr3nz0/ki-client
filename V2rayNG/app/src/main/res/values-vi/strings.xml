@@ -169,6 +169,9 @@
     <string name="title_settings">Cài đặt</string>
     <string name="title_advanced">Cài đặt nâng cao</string>
     <string name="title_core_settings">Cài đặt lõi</string>
+    <string name="title_pref_xray_core_version">Phiên bản lõi Xray (kết nối lại để áp dụng)</string>
+    <string name="xray_core_option_latest">Mới nhất (Xray 26.11.9)</string>
+    <string name="xray_core_option_legacy">Cũ (Xray 26.9.9, dùng Hev TUN)</string>
     <string name="title_vpn_settings">Cài đặt VPN</string>
     <string name="title_pref_per_app_proxy">Proxy theo từng ứng dụng</string>
     <string name="summary_pref_per_app_proxy">Thông thường: ứng dụng đã chọn dùng proxy, ứng dụng chưa chọn kết nối trực tiếp;\nChế độ bỏ qua: ứng dụng đã chọn kết nối trực tiếp, ứng dụng chưa chọn dùng proxy.\nTrong trình đơn có tùy chọn tự động chọn các ứng dụng sẽ dùng proxy.</string>

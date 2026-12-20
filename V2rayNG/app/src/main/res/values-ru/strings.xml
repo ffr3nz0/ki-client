@@ -169,6 +169,9 @@
     <string name="title_settings">Настройки</string>
     <string name="title_advanced">Расширенные настройки</string>
     <string name="title_core_settings">Настройки ядра</string>
+    <string name="title_pref_xray_core_version">Версия ядра Xray (переподключитесь для применения)</string>
+    <string name="xray_core_option_latest">Последняя (Xray 26.11.9)</string>
+    <string name="xray_core_option_legacy">Предыдущая (Xray 26.9.9, через Hev TUN)</string>
     <string name="title_vpn_settings">Настройки VPN</string>
     <string name="title_pref_per_app_proxy">Прокси для выбранных приложений</string>
     <string name="summary_pref_per_app_proxy">Основной: выбранное приложение соединяется через прокси, не выбранное — напрямую;\nРежим обхода: выбранное приложение соединяется напрямую, не выбранное — через прокси.\nВ меню можно автоматически выбрать приложения, которые должны использовать прокси.</string>

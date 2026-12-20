@@ -173,6 +173,9 @@
     <string name="title_settings">Settings</string>
     <string name="title_advanced">Advanced Settings</string>
     <string name="title_core_settings">Core Settings</string>
+    <string name="title_pref_xray_core_version">Xray Core Version (reconnect to apply)</string>
+    <string name="xray_core_option_latest">Latest (Xray 26.11.9)</string>
+    <string name="xray_core_option_legacy">Legacy (Xray 26.9.9, uses Hev TUN)</string>
     <string name="title_vpn_settings">VPN Settings</string>
     <string name="title_pref_per_app_proxy">Per-app proxy</string>
     <string name="summary_pref_per_app_proxy">General: checked apps use the proxy, and unchecked apps connect directly;\nBypass mode: checked apps connect directly, and unchecked apps use the proxy.\nThe option to automatically select apps that should use the proxy is in the menu.</string>

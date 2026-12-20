@@ -11,6 +11,8 @@ import com.v2ray.ang.AppConfig.GEOIP_PRIVATE
 import com.v2ray.ang.AppConfig.GEOSITE_PRIVATE
 import com.v2ray.ang.AppConfig.TAG_DIRECT
 import com.v2ray.ang.AppConfig.VPN
+import com.v2ray.ang.core.LegacyXrayRunner
+import com.v2ray.ang.core.XrayCoreSelection
 import com.v2ray.ang.dto.V2rayConfig
 import com.v2ray.ang.dto.entities.ProfileItem
 import com.v2ray.ang.dto.entities.RulesetItem
@@ -37,7 +39,11 @@ object SettingsManager {
     @Volatile
     private var runtimeSocksPort: Int? = null
 
+    @Volatile
+    private var legacyCoreAvailable: Boolean = false
+
     fun initApp(context: Context) {
+        legacyCoreAvailable = LegacyXrayRunner.isAvailable(context)
         checkAndHealOnUpgrade()
         restoreUpstreamDnsSettings()
         ensureDefaultSettings()
@@ -410,11 +416,38 @@ object SettingsManager {
     }
 
     /**
+     * Get the user-selected Xray core mode ("latest" or "legacy").
+     */
+    fun getXrayCoreVersion(): String {
+        return XrayCoreSelection.normalizeMode(
+            MmkvManager.decodeSettingsString(AppConfig.PREF_XRAY_CORE_VERSION)
+        )
+    }
+
+    /**
+     * Whether the bundled legacy standalone Xray-core binary is available for this device ABI.
+     */
+    fun isLegacyCoreAvailable(): Boolean {
+        return legacyCoreAvailable
+    }
+
+    /**
+     * Whether the legacy Xray-core binary should be used for the active connection.
+     */
+    fun isUsingLegacyCore(): Boolean {
+        return XrayCoreSelection.shouldUseLegacyCore(getXrayCoreVersion(), legacyCoreAvailable)
+    }
+
+    /**
      * Check if HEV TUN is being used.
+     * Forced on when the standalone legacy Xray core is active because it cannot bind a tunFd.
      * @return True if HEV TUN is used, false otherwise.
      */
     fun isUsingHevTun(): Boolean {
-        return MmkvManager.decodeSettingsBool(AppConfig.PREF_USE_HEV_TUNNEL, true)
+        return XrayCoreSelection.effectiveUseHevTun(
+            prefUseHevTun = MmkvManager.decodeSettingsBool(AppConfig.PREF_USE_HEV_TUNNEL, true),
+            useLegacyCore = isUsingLegacyCore()
+        )
     }
 
     /**
@@ -468,6 +501,7 @@ object SettingsManager {
         ensureDefaultValue(AppConfig.PREF_VPN_DNS, AppConfig.DNS_VPN)
         ensureDefaultValue(AppConfig.PREF_VPN_MTU, AppConfig.VPN_MTU.toString())
         ensureDefaultValue(AppConfig.PREF_SOCKS_PORT, AppConfig.PORT_SOCKS)
+        ensureDefaultValue(AppConfig.PREF_XRAY_CORE_VERSION, XrayCoreSelection.MODE_LATEST)
         ensureDefaultValue(AppConfig.PREF_REMOTE_DNS, AppConfig.DNS_PROXY)
         ensureDefaultValue(AppConfig.PREF_DOMESTIC_DNS, AppConfig.DNS_DIRECT)
         ensureDefaultValue(AppConfig.PREF_DELAY_TEST_URL, AppConfig.DELAY_TEST_URL)

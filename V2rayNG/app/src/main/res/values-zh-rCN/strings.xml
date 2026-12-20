@@ -169,6 +169,9 @@
     <string name="title_settings">设置</string>
     <string name="title_advanced">进阶设置</string>
     <string name="title_core_settings">核心设置</string>
+    <string name="title_pref_xray_core_version">Xray 核心版本（重连后生效）</string>
+    <string name="xray_core_option_latest">最新 (Xray 26.11.9)</string>
+    <string name="xray_core_option_legacy">旧版 (Xray 26.9.9，使用 Hev TUN)</string>
     <string name="title_vpn_settings">VPN 设置</string>
     <string name="title_pref_per_app_proxy">分应用代理</string>
     <string name="summary_pref_per_app_proxy">常规：勾选的应用使用代理，未勾选的应用直连；\n绕行模式：勾选的应用直连，未勾选的应用使用代理。\n菜单中可自动选择需要使用代理的应用。</string>

@@ -36,11 +36,13 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.v2ray.ang.AppConfig
 import com.v2ray.ang.AppConfig.VPN
 import com.v2ray.ang.R
+import com.v2ray.ang.core.XrayCoreSelection
 import com.v2ray.ang.extension.toastError
 import com.v2ray.ang.handler.AppLocaleManager
 import com.v2ray.ang.handler.MmkvManager
 import com.v2ray.ang.handler.MmkvManager.rememberMmkvBool
 import com.v2ray.ang.handler.MmkvManager.rememberMmkvString
+import com.v2ray.ang.handler.SettingsManager
 import com.v2ray.ang.root.RootManager
 import com.v2ray.ang.ui.base.BaseComponentActivity
 import com.v2ray.ang.ui.compose.AppTopBar
@@ -145,6 +147,17 @@ fun SettingsScreen(
     var dnsHosts by rememberMmkvString(AppConfig.PREF_DNS_HOSTS, "")
 
     // --- Core & Sharing ---
+    var xrayCoreVersion by rememberMmkvString(AppConfig.PREF_XRAY_CORE_VERSION, XrayCoreSelection.MODE_LATEST)
+    val legacyCoreAvailable = remember { SettingsManager.isLegacyCoreAvailable() }
+    val usingLegacyCore = XrayCoreSelection.shouldUseLegacyCore(xrayCoreVersion, legacyCoreAvailable)
+    val xrayCoreEntries = listOf(
+        stringResource(R.string.xray_core_option_latest),
+        stringResource(R.string.xray_core_option_legacy)
+    )
+    val xrayCoreValues = listOf(
+        XrayCoreSelection.MODE_LATEST,
+        XrayCoreSelection.MODE_LEGACY
+    )
     var sniffingEnabled by rememberMmkvBool(AppConfig.PREF_SNIFFING_ENABLED, true)
     var routeOnlyEnabled by rememberMmkvBool(AppConfig.PREF_ROUTE_ONLY_ENABLED, false)
     var proxySharing by rememberMmkvBool(AppConfig.PREF_PROXY_SHARING, false)
@@ -302,8 +315,8 @@ fun SettingsScreen(
                 SettingsSwitchItem(
                     title = stringResource(R.string.title_pref_use_hev_tunnel),
                     summary = stringResource(R.string.summary_pref_use_hev_tunnel),
-                    checked = useHevTun,
-                    enabled = isVpn,
+                    checked = useHevTun || usingLegacyCore,
+                    enabled = isVpn && !usingLegacyCore,
                     onCheckedChange = { useHevTun = it }
                 )
                 SettingsSwitchItem(
@@ -336,6 +349,16 @@ fun SettingsScreen(
                 onExpandedChange = { coreSettingsExpanded = it }
             )
             if (coreSettingsExpanded) {
+                SettingsListItem(
+                    title = stringResource(R.string.title_pref_xray_core_version),
+                    entries = xrayCoreEntries,
+                    values = xrayCoreValues,
+                    selectedValue = if (usingLegacyCore) XrayCoreSelection.MODE_LEGACY else XrayCoreSelection.MODE_LATEST,
+                    enabled = legacyCoreAvailable,
+                    onSelected = { newValue ->
+                        xrayCoreVersion = XrayCoreSelection.normalizeMode(newValue)
+                    }
+                )
                 SettingsSwitchItem(
                     title = stringResource(R.string.title_pref_sniffing_enabled),
                     summary = stringResource(R.string.summary_pref_sniffing_enabled),

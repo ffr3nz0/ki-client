@@ -62,7 +62,7 @@ fun CheckUpdateScreen(
     var autoCheckUpdate by rememberMmkvBool(AppConfig.PREF_AUTO_CHECK_UPDATE, true)
     var customUpdateUrl by rememberMmkvString(AppConfig.PREF_CUSTOM_UPDATE_URL, "")
 
-    val libVersion = CoreNativeManager.getLibVersion()
+    val libVersion = CoreNativeManager.getActiveCoreVersion()
     val versionText = "v${BuildConfig.VERSION_NAME} ($libVersion)"
 
     Scaffold(
